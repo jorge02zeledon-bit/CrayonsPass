@@ -10,7 +10,10 @@ export type SchoolEvent = {
   timeZone: string;
   dateLabel: string;
   timeLabel: string;
+  /** When students and families should arrive */
   arrivalLabel: string;
+  /** When actors and performers must arrive */
+  performersLabel: string;
   arrivalNote: string;
   venue: string;
   venueAddress: string;
@@ -41,9 +44,10 @@ export const events: SchoolEvent[] = [
     timeZone: "America/Chicago",
     dateLabel: "Friday, December 4, 2026",
     timeLabel: "7:00 PM",
-    arrivalLabel: "6:00 PM",
+    arrivalLabel: "6:45 PM",
+    performersLabel: "6:00 PM",
     arrivalNote:
-      "All performing students must arrive by 6:00 PM to get into costume and line up with their class.",
+      "Students and families should arrive by 6:45 PM. Actors and performers must arrive by 6:00 PM to get into costume and line up with their class.",
     venue: "Crayons Christian School",
     venueAddress: process.env.NEXT_PUBLIC_SCHOOL_ADDRESS || "Crayons Christian School",
     priceCents: 1000,
@@ -54,7 +58,7 @@ export const events: SchoolEvent[] = [
     statementDescriptor: "CRAYONS XMAS PLAY",
     highlights: [
       { icon: "🎄", title: "Showtime 7:00 PM", text: "Doors open at 6:00 PM. Please be seated by 6:50 PM." },
-      { icon: "⭐", title: "Students arrive by 6:00 PM", text: "Performers check in with their teachers before the show." },
+      { icon: "⭐", title: "Arrive by 6:45 PM", text: "Actors and performers must be here by 6:00 PM to check in with their teachers." },
       { icon: "🎟️", title: "$10 per guest", text: "Crayons students are free. Guests pay $10 each." },
       { icon: "📱", title: "Digital tickets", text: "Your QR ticket works on your phone and in Apple Wallet." },
     ],
@@ -67,11 +71,11 @@ export const events: SchoolEvent[] = [
         "Cada clase ha ensayado durante semanas. Llega temprano, toma asiento y disfruta de una noche que celebra a nuestros niños y el verdadero significado de la temporada.",
       ],
       dateLabel: "Viernes, 4 de diciembre de 2026",
-      arrivalNote: "Todos los estudiantes que actúan deben llegar a las 6:00 PM para ponerse su vestuario y formarse con su clase.",
+      arrivalNote: "Los estudiantes y las familias deben llegar a las 6:45 PM. Los actores y artistas deben llegar a las 6:00 PM para ponerse su vestuario y formarse con su clase.",
       studentExemption: "Los estudiantes de Crayons Christian School entran gratis. Solo los padres, familiares y otros invitados pagan la cuota de $10 por boleto.",
       highlights: [
         { icon: "🎄", title: "Función a las 7:00 PM", text: "Las puertas abren a las 6:00 PM. Favor de estar sentados a las 6:50 PM." },
-        { icon: "⭐", title: "Estudiantes llegan a las 6:00 PM", text: "Los artistas se registran con sus maestras antes de la función." },
+        { icon: "⭐", title: "Llegar a las 6:45 PM", text: "Los actores y artistas deben estar aquí a las 6:00 PM para registrarse con sus maestras." },
         { icon: "🎟️", title: "$10 por invitado", text: "Los estudiantes de Crayons entran gratis. Los invitados pagan $10 cada uno." },
         { icon: "📱", title: "Boletos digitales", text: "Tu boleto QR funciona en tu teléfono y en Apple Wallet." },
       ],

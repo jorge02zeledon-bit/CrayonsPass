@@ -50,7 +50,7 @@ export async function buildGoogleWalletUrl(order: Order, ticketUrl: string): Pro
         textModulesData: [
           { id: "order_for", header: "Order for", body: order.purchaserName },
           { id: "attendees", header: "Attendees", body: order.attendees.map((a) => `${a.name}${a.student ? " (student)" : ""}`).join(", ") },
-          { id: "arrival", header: "Students arrive", body: ev.arrivalLabel },
+          { id: "arrival", header: "Arrive by", body: `${ev.arrivalLabel} (performers ${ev.performersLabel})` },
         ],
         linksModuleData: { uris: [{ uri: ticketUrl, description: "Open ticket" }] },
       },

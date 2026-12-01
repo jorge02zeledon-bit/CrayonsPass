@@ -56,7 +56,7 @@ export async function buildApplePass(order: Order, ticketUrl: string): Promise<B
   pass.primaryFields.push({ key: "event", label: "EVENT", value: ev.name });
   pass.secondaryFields.push(
     { key: "time", label: "SHOWTIME", value: ev.timeLabel },
-    { key: "arrive", label: "STUDENTS ARRIVE", value: ev.arrivalLabel },
+    { key: "arrive", label: "ARRIVE BY", value: ev.arrivalLabel },
   );
   pass.auxiliaryFields.push(
     { key: "name", label: "ORDER FOR", value: order.purchaserName },
@@ -66,6 +66,7 @@ export async function buildApplePass(order: Order, ticketUrl: string): Promise<B
     { key: "attendees", label: "Attendees", value: order.attendees.map((a) => `${a.name}${a.student ? ` (student${[a.grade, a.room].filter(Boolean).map((x) => `, ${x}`).join("")})` : ""}`).join("\n") },
     { key: "summary", label: "Tickets", value: `${guests} guest${guests === 1 ? "" : "s"} · ${students} Crayons student${students === 1 ? "" : "s"} (free)` },
     { key: "venue", label: "Venue", value: `${ev.venue}\n${ev.venueAddress}` },
+    { key: "performers", label: "Actors and performers arrive", value: ev.performersLabel },
     { key: "note", label: "Arrival", value: ev.arrivalNote },
     { key: "link", label: "Ticket link", value: ticketUrl },
   );

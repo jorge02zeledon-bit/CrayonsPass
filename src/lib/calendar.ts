@@ -9,7 +9,7 @@ function esc(s: string): string {
 }
 
 export function buildIcs(ev: SchoolEvent, ticketUrl: string, uid: string): string {
-  const desc = `${ev.tagline}. Students arrive by ${ev.arrivalLabel}. Your ticket: ${ticketUrl}`;
+  const desc = `${ev.tagline}. Arrive by ${ev.arrivalLabel}; actors and performers by ${ev.performersLabel}. Your ticket: ${ticketUrl}`;
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -28,7 +28,7 @@ export function buildIcs(ev: SchoolEvent, ticketUrl: string, uid: string): strin
     "BEGIN:VALARM",
     "TRIGGER:-PT2H",
     "ACTION:DISPLAY",
-    `DESCRIPTION:${esc(`${ev.shortName} today. Students arrive by ${ev.arrivalLabel}.`)}`,
+    `DESCRIPTION:${esc(`${ev.shortName} today. Arrive by ${ev.arrivalLabel}; performers by ${ev.performersLabel}.`)}`,
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
