@@ -91,8 +91,8 @@ export async function POST(req: Request) {
             currency: event.currency,
             unit_amount: event.priceCents,
             product_data: {
-              name: `${event.shortName} · Guest Ticket`,
-              description: `${event.dateLabel} at ${event.timeLabel}. Crayons students attend free.`,
+              name: "Guest Ticket",
+              description: `${event.name} · ${event.dateLabel} at ${event.timeLabel}`,
             },
           },
         },
@@ -106,7 +106,7 @@ export async function POST(req: Request) {
       success_url: `${origin}/t/{CHECKOUT_SESSION_ID}?welcome=1`,
       cancel_url: `${origin}/tickets/${event.slug}?canceled=1`,
       custom_text: {
-        submit: { message: `You are paying for ${paidCount} guest ticket${paidCount === 1 ? "" : "s"}. Crayons students on your order attend free.` },
+        submit: { message: `${paidCount} guest ticket${paidCount === 1 ? "" : "s"} for ${event.shortName}.` },
       },
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
     });
