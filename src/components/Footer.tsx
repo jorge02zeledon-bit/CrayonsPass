@@ -3,9 +3,10 @@ import { site } from "@/config/site";
 import { Holly } from "./Ornaments";
 import { getDict } from "@/i18n/server";
 import { fmt } from "@/i18n/dictionaries";
+import { customTracks, musicCredit } from "@/config/music";
 
 export default async function Footer() {
-  const { t } = await getDict();
+  const { locale, t } = await getDict();
   return (
     <footer className="relative z-10 mt-20 border-t border-gold-300/15 bg-pine-950/70 no-print">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
@@ -38,7 +39,14 @@ export default async function Footer() {
         </div>
       </div>
       <div className="candy-stripe h-2 w-full opacity-80" />
-      <p className="py-3 text-center text-xs text-cream/50">© {new Date().getFullYear()} {site.school}. {t.footer.rights}</p>
+      <p className="py-3 text-center text-xs text-cream/50">
+        © {new Date().getFullYear()} {site.school}. {t.footer.rights}
+        {customTracks.length > 0 && (
+          <span className="block pt-1">
+            {musicCredit[locale]} <a href={musicCredit.url} className="underline" rel="license noopener" target="_blank">CC BY 4.0</a>
+          </span>
+        )}
+      </p>
     </footer>
   );
 }

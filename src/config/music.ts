@@ -8,9 +8,23 @@
  * When this list is not empty it is used instead of the built-in carols.
  * Only use recordings you have the rights to play.
  */
-export const customTracks: { title: string; src: string }[] = [
-  // { title: "Silent Night (Crayons Choir)", src: "/music/silent-night.mp3" },
+export const customTracks: { title: string; titleEs?: string; src: string }[] = [
+  { title: "O Holy Night", titleEs: "Noche sagrada", src: "/music/o-holy-night.mp3" },
+  { title: "Silent Night", titleEs: "Noche de paz", src: "/music/silent-night.mp3" },
+  { title: "Angels We Have Heard on High", titleEs: "Ángeles cantando están", src: "/music/angels-we-have-heard-on-high.mp3" },
+  { title: "O Little Town of Bethlehem", titleEs: "Oh, pueblecito de Belén", src: "/music/o-little-town-of-bethlehem.mp3" },
+  { title: "It Came Upon a Midnight Clear", titleEs: "En una noche clara", src: "/music/it-came-upon-a-midnight-clear.mp3" },
+  { title: "What Child Is This", titleEs: "¿Qué niño es este?", src: "/music/what-child-is-this.mp3" },
+  { title: "O Come, All Ye Faithful", titleEs: "Venid, fieles todos", src: "/music/o-come-all-ye-faithful.mp3" },
+  { title: "Jesu, Joy of Man's Desiring", titleEs: "Jesús, alegría de los hombres", src: "/music/jesu-joy-of-mans-desiring.mp3" },
 ];
+
+/** Shown in the footer whenever customTracks is in use. Required by the CC BY 4.0 license of the tracks above. */
+export const musicCredit = {
+  en: "Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.",
+  es: "Música de Kevin MacLeod (incompetech.com), bajo licencia Creative Commons: Atribución 4.0.",
+  url: "https://creativecommons.org/licenses/by/4.0/",
+};
 
 /** [midi note, beats]. 0 = rest. Melodies of public-domain carols (compositions pre-1900). */
 export type Carol = { title: string; titleEs: string; bpm: number; notes: [number, number][] };

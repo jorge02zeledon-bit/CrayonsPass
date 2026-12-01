@@ -86,9 +86,15 @@ export default function MusicPlayer() {
       if (songRef.current < 0) songRef.current = Math.floor(Math.random() * carols.length);
       if (customTracks.length > 0) {
         const a = new Audio();
+        a.preload = "auto";
         let i = Math.floor(Math.random() * customTracks.length);
-        const load = () => { a.src = customTracks[i].src; setTitle(customTracks[i].title); a.play().catch(() => {}); };
-        a.volume = 0.5;
+        const load = () => {
+          const tr = customTracks[i];
+          a.src = tr.src;
+          setTitle(locale === "es" && tr.titleEs ? tr.titleEs : tr.title);
+          a.play().catch(() => {});
+        };
+        a.volume = 0.45;
         a.onended = () => { i = (i + 1) % customTracks.length; load(); };
         audioRef.current = a;
         load();
@@ -102,7 +108,7 @@ export default function MusicPlayer() {
     } catch {
       setPlaying(false);
     }
-  }, [playCarol]);
+  }, [playCarol, locale]);
 
   function toggle() {
     if (playing) {
