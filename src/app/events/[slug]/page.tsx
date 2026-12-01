@@ -22,7 +22,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const { locale, t } = await getDict();
   const ev = localizeEvent(base, locale);
 
-  const times = [ev.performersLabel, "6:00 PM", ev.arrivalLabel, "6:50 PM", ev.timeLabel];
+  const times = [ev.performersLabel, "6:00 PM", ev.arrivalLabel, ev.timeLabel];
   const schedule = t.events.schedule.map((s, i) => ({ ...s, time: times[i] }));
 
   return (

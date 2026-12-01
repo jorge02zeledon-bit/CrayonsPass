@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     default: `${site.name} · ${site.school} Events`,
     template: `%s · ${site.name}`,
   },
-  description: `Tickets for ${site.school} events, starting with the Christmas Play on December 4, 2026. Students attend free; guests $10.`,
+  description: `Tickets for ${site.school} events, starting with the Christmas Play on December 4, 2026 at 7:15 PM. Students attend free; guests $10.`,
   openGraph: {
     title: `${site.name} · ${site.school} Events`,
     description: `Get your tickets for the Christmas Play. Students free, guests $10.`,

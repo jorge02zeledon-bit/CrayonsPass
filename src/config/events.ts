@@ -39,11 +39,11 @@ export const events: SchoolEvent[] = [
       "Join us for the Crayons Christian School Christmas Play, where our students take the stage to share the wonder of the Christmas story through song, scripture and a few surprises.",
       "Every class has been rehearsing for weeks. Come early, grab a seat, and enjoy an evening that celebrates our children and the true meaning of the season.",
     ],
-    startsAt: "2026-12-04T19:00:00-06:00",
-    endsAt: "2026-12-04T20:30:00-06:00",
+    startsAt: "2026-12-04T19:15:00-06:00",
+    endsAt: "2026-12-04T20:45:00-06:00",
     timeZone: "America/Chicago",
     dateLabel: "Friday, December 4, 2026",
-    timeLabel: "7:00 PM",
+    timeLabel: "7:15 PM",
     arrivalLabel: "6:45 PM",
     performersLabel: "6:00 PM",
     arrivalNote:
@@ -57,7 +57,7 @@ export const events: SchoolEvent[] = [
     featured: true,
     statementDescriptor: "CRAYONS XMAS PLAY",
     highlights: [
-      { icon: "🎄", title: "Showtime 7:00 PM", text: "Doors open at 6:00 PM. Please be seated by 6:50 PM." },
+      { icon: "🎄", title: "Showtime 7:15 PM", text: "Doors open at 6:00 PM. Please be seated by 7:15 PM." },
       { icon: "⭐", title: "Arrive by 6:45 PM", text: "Actors and performers must be here by 6:00 PM to check in with their teachers." },
       { icon: "🎟️", title: "$10 per guest", text: "Crayons students are free. Guests pay $10 each." },
       { icon: "📱", title: "Digital tickets", text: "Your QR ticket works on your phone and in Apple Wallet." },
@@ -74,7 +74,7 @@ export const events: SchoolEvent[] = [
       arrivalNote: "Los estudiantes y las familias deben llegar a las 6:45 PM. Los actores y artistas deben llegar a las 6:00 PM para ponerse su vestuario y formarse con su clase.",
       studentExemption: "Los estudiantes de Crayons Christian School entran gratis. Solo los padres, familiares y otros invitados pagan la cuota de $10 por boleto.",
       highlights: [
-        { icon: "🎄", title: "Función a las 7:00 PM", text: "Las puertas abren a las 6:00 PM. Favor de estar sentados a las 6:50 PM." },
+        { icon: "🎄", title: "Función a las 7:15 PM", text: "Las puertas abren a las 6:00 PM. Favor de estar sentados a las 7:15 PM." },
         { icon: "⭐", title: "Llegar a las 6:45 PM", text: "Los actores y artistas deben estar aquí a las 6:00 PM para registrarse con sus maestras." },
         { icon: "🎟️", title: "$10 por invitado", text: "Los estudiantes de Crayons entran gratis. Los invitados pagan $10 cada uno." },
         { icon: "📱", title: "Boletos digitales", text: "Tu boleto QR funciona en tu teléfono y en Apple Wallet." },
