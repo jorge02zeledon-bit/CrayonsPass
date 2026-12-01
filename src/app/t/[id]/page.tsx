@@ -88,8 +88,11 @@ export default async function TicketPage({ params, searchParams }: { params: Pro
               <p className="text-[11px] uppercase tracking-widest text-ink-soft">Attendees</p>
               <ul className="mt-1 space-y-1">
                 {order.attendees.map((a, i) => (
-                  <li key={i} className="flex items-center justify-between text-ink">
-                    <span>{a.name}</span>
+                  <li key={i} className="flex items-center justify-between gap-2 text-ink">
+                    <span>
+                      {a.name}
+                      {a.student && (a.grade || a.room) && <span className="block text-xs text-ink-soft">{[a.grade, a.room].filter(Boolean).join(" · ")}</span>}
+                    </span>
                     <span className={`pill !py-0.5 text-[11px] ${a.student ? "bg-holly/15 text-holly" : "bg-cranberry-500/10 text-cranberry-700"}`}>{a.student ? "Student · Free" : `Guest · ${formatPrice(ev.priceCents)}`}</span>
                   </li>
                 ))}

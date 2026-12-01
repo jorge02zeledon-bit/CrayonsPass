@@ -36,7 +36,12 @@ export async function POST(req: Request) {
   const notes = clean(body.notes, 480);
   const attendees: Attendee[] = Array.isArray(body.attendees)
     ? body.attendees
-        .map((a) => ({ name: clean(a?.name, 80), student: Boolean(a?.student) }))
+        .map((a) => ({
+          name: clean(a?.name, 80),
+          student: Boolean(a?.student),
+          grade: a?.student ? clean(a?.grade, 20) : undefined,
+          room: a?.student ? clean(a?.room, 40) : undefined,
+        }))
         .filter((a) => a.name.length > 0)
         .slice(0, 30)
     : [];
@@ -45,6 +50,8 @@ export async function POST(req: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   if (!phone) return NextResponse.json({ error: "Please enter a phone number." }, { status: 400 });
   if (attendees.length === 0) return NextResponse.json({ error: "Please add at least one attendee." }, { status: 400 });
+  const missingGrade = attendees.find((a) => a.student && !a.grade);
+  if (missingGrade) return NextResponse.json({ error: `Please choose a grade for ${missingGrade.name}.` }, { status: 400 });
 
   const paidCount = attendees.filter((a) => !a.student).length;
   if (paidCount === 0) {

@@ -58,7 +58,7 @@ export default function AdminDashboard({ eventSlug, eventName }: { eventSlug: st
         o.email.toLowerCase().includes(needle) ||
         o.phone.toLowerCase().includes(needle) ||
         o.id.toLowerCase().endsWith(needle) ||
-        o.attendees.some((a) => a.name.toLowerCase().includes(needle))
+        o.attendees.some((a) => a.name.toLowerCase().includes(needle) || (a.grade ?? "").toLowerCase().includes(needle) || (a.room ?? "").toLowerCase().includes(needle))
       );
     });
   }, [orders, q, filter]);
@@ -68,10 +68,10 @@ export default function AdminDashboard({ eventSlug, eventName }: { eventSlug: st
   }
 
   function exportCsv() {
-    const rows = [["Order", "Purchaser", "Email", "Phone", "Attendee", "Type", "Checked in", "Notes", "Paid"]];
+    const rows = [["Order", "Purchaser", "Email", "Phone", "Attendee", "Type", "Grade", "Teacher/Room", "Checked in", "Notes", "Paid"]];
     for (const o of orders) {
       o.attendees.forEach((a, i) => {
-        rows.push([o.id, o.purchaserName, o.email, o.phone, a.name, a.student ? "Student" : "Guest", o.checkins[i] ? new Date(o.checkins[i] * 1000).toISOString() : "", o.notes, (o.amountTotal / 100).toFixed(2)]);
+        rows.push([o.id, o.purchaserName, o.email, o.phone, a.name, a.student ? "Student" : "Guest", a.grade ?? "", a.room ?? "", o.checkins[i] ? new Date(o.checkins[i] * 1000).toISOString() : "", o.notes, (o.amountTotal / 100).toFixed(2)]);
       });
     }
     const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");

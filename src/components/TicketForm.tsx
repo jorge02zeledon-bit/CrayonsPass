@@ -3,11 +3,12 @@
 import { useMemo, useState } from "react";
 import type { SchoolEvent } from "@/config/events";
 import { formatPrice } from "@/config/events";
+import { GRADES } from "@/config/grades";
 
-type Row = { id: number; name: string; student: boolean };
+type Row = { id: number; name: string; student: boolean; grade: string; room: string };
 
 let nextId = 1;
-const newRow = (student = false): Row => ({ id: nextId++, name: "", student });
+const newRow = (student = false): Row => ({ id: nextId++, name: "", student, grade: "", room: "" });
 
 export default function TicketForm({ event, canceled }: { event: SchoolEvent; canceled?: boolean }) {
   const [purchaserName, setPurchaserName] = useState("");
@@ -37,6 +38,11 @@ export default function TicketForm({ event, canceled }: { event: SchoolEvent; ca
     setError(null);
     if (filled.length === 0) return setError("Please add at least one attendee name.");
     if (paid === 0) return setError("Every order needs at least one paying guest. Mark the parents or family members who are attending, and add students as free.");
+    const noGrade = filled.find((r) => r.student && !r.grade);
+    if (noGrade) return setError(`Please choose a grade for ${noGrade.name.trim()}.`);
+    if (!purchaserName.trim()) return setError("Please enter your name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Please enter a valid email address. Your ticket is sent there.");
+    if (phone.replace(/\D/g, "").length < 7) return setError("Please enter a mobile number so we can reach you about the event.");
     setSubmitting(true);
     try {
       const res = await fetch("/api/checkout", {
@@ -48,7 +54,7 @@ export default function TicketForm({ event, canceled }: { event: SchoolEvent; ca
           email,
           phone,
           notes,
-          attendees: filled.map((r) => ({ name: r.name, student: r.student })),
+          attendees: filled.map((r) => ({ name: r.name, student: r.student, grade: r.student ? r.grade : undefined, room: r.student ? r.room : undefined })),
         }),
       });
       const data = (await res.json()) as { url?: string; error?: string };
@@ -76,23 +82,43 @@ export default function TicketForm({ event, canceled }: { event: SchoolEvent; ca
 
         <ul className="mt-5 space-y-3">
           {rows.map((r, i) => (
-            <li key={r.id} className="grid grid-cols-[1fr_auto] items-center gap-2 sm:grid-cols-[1fr_auto_auto]">
-              <input
-                className="input"
-                placeholder={r.student ? `Student ${i + 1} full name` : `Guest ${i + 1} full name`}
-                value={r.name}
-                onChange={(e) => update(r.id, { name: e.target.value })}
-                aria-label={`Attendee ${i + 1} name`}
-                autoComplete="off"
-              />
-              <label className={`flex cursor-pointer select-none items-center gap-2 rounded-full border-2 px-3 py-2 text-sm font-bold transition ${r.student ? "border-holly bg-holly text-snow" : "border-[#e5d7bf] bg-snow text-ink-soft"}`}>
-                <input type="checkbox" className="sr-only" checked={r.student} onChange={(e) => update(r.id, { student: e.target.checked })} />
-                <span aria-hidden="true">{r.student ? "🎒" : "👤"}</span>
-                {r.student ? "Crayons student · Free" : `Guest · ${price}`}
-              </label>
-              <button type="button" onClick={() => remove(r.id)} className="col-start-2 justify-self-end rounded-full px-2 py-1 text-xs font-bold text-ink-soft hover:text-cranberry-600 sm:col-start-3" aria-label="Remove attendee">
-                ✕ Remove
-              </button>
+            <li key={r.id} className={`rounded-2xl border-2 p-3 ${r.student ? "border-holly/40 bg-holly/5" : "border-[#efe4cf] bg-snow/60"}`}>
+              <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[1fr_auto_auto]">
+                <input
+                  className="input"
+                  placeholder={r.student ? "Student's full name" : "Guest's full name"}
+                  value={r.name}
+                  onChange={(e) => update(r.id, { name: e.target.value })}
+                  aria-label={`Attendee ${i + 1} name`}
+                  autoComplete="off"
+                />
+                <div className="flex items-center justify-between gap-2 sm:contents">
+                  <label className={`flex cursor-pointer select-none items-center gap-2 whitespace-nowrap rounded-full border-2 px-3 py-2 text-sm font-bold transition ${r.student ? "border-holly bg-holly text-snow" : "border-[#e5d7bf] bg-snow text-ink-soft"}`}>
+                    <input type="checkbox" className="sr-only" checked={r.student} onChange={(e) => update(r.id, { student: e.target.checked })} />
+                    <span aria-hidden="true">{r.student ? "🎒" : "👤"}</span>
+                    {r.student ? "Crayons student · Free" : `Guest · ${price}`}
+                  </label>
+                  <button type="button" onClick={() => remove(r.id)} className="rounded-full px-2 py-1 text-xs font-bold text-ink-soft hover:text-cranberry-600" aria-label="Remove attendee">
+                    ✕ Remove
+                  </button>
+                </div>
+              </div>
+              {r.student && (
+                <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,160px)_1fr]">
+                  <div>
+                    <label className="label" htmlFor={`grade-${r.id}`}>Grade</label>
+                    <select id={`grade-${r.id}`} className="input" value={r.grade} onChange={(e) => update(r.id, { grade: e.target.value })} required>
+                      <option value="">Choose</option>
+                      {GRADES.map((g) => <option key={g} value={g}>{g}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="label" htmlFor={`room-${r.id}`}>Teacher or room</label>
+                    <input id={`room-${r.id}`} className="input" placeholder="Ms. Rivera, Rm 12" value={r.room} onChange={(e) => update(r.id, { room: e.target.value })} maxLength={40} />
+                    <p className="mt-1 text-xs text-ink-soft">Helps us line up performers with their class.</p>
+                  </div>
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -112,16 +138,18 @@ export default function TicketForm({ event, canceled }: { event: SchoolEvent; ca
         <p className="mt-1 text-sm text-ink-soft">We&apos;ll send your QR ticket to this email. Staff may use the phone number on event night.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label className="label" htmlFor="purchaserName">Your name</label>
+            <label className="label" htmlFor="purchaserName">Your name <span className="text-cranberry-600">*</span></label>
             <input id="purchaserName" className="input" value={purchaserName} onChange={(e) => setPurchaserName(e.target.value)} autoComplete="name" required />
           </div>
           <div>
-            <label className="label" htmlFor="email">Email</label>
-            <input id="email" type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" required />
+            <label className="label" htmlFor="email">Email <span className="text-cranberry-600">*</span></label>
+            <input id="email" type="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" inputMode="email" placeholder="you@example.com" required />
+            <p className="mt-1 text-xs text-ink-soft">Your QR ticket link is sent here.</p>
           </div>
           <div>
-            <label className="label" htmlFor="phone">Phone</label>
-            <input id="phone" type="tel" className="input" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" required />
+            <label className="label" htmlFor="phone">Mobile number <span className="text-cranberry-600">*</span></label>
+            <input id="phone" type="tel" className="input" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" placeholder="(555) 123-4567" required />
+            <p className="mt-1 text-xs text-ink-soft">We text you if anything changes.</p>
           </div>
           <div className="sm:col-span-2">
             <label className="label" htmlFor="notes">Notes <span className="font-normal text-ink-soft/70">(optional: accessibility needs, class name, anything else)</span></label>

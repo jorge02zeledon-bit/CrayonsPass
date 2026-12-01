@@ -47,7 +47,7 @@ export default function OrderCheckin({ order, onUpdate, compact = false }: { ord
             <li key={i} className="flex items-center justify-between gap-3 py-2">
               <div className="min-w-0">
                 <p className="truncate font-semibold text-ink">{a.name}</p>
-                <p className="text-[11px] uppercase tracking-widest text-ink-soft">{a.student ? "Crayons student" : "Guest"}{on ? ` · in at ${new Date(order.checkins[i] * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : ""}</p>
+                <p className="text-[11px] uppercase tracking-widest text-ink-soft">{a.student ? ["Student", a.grade, a.room].filter(Boolean).join(" · ") : "Guest"}{on ? ` · in at ${new Date(order.checkins[i] * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : ""}</p>
               </div>
               <button
                 type="button"

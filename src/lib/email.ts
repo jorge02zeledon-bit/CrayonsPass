@@ -9,7 +9,7 @@ export function emailConfigured(): boolean {
 export async function sendTicketEmail(order: Order, ticketUrl: string): Promise<boolean> {
   if (!emailConfigured() || !order.email || !order.event) return false;
   const ev = order.event;
-  const attendees = order.attendees.map((a) => `<li>${escapeHtml(a.name)}${a.student ? " <em>(Crayons student, free)</em>" : ""}</li>`).join("");
+  const attendees = order.attendees.map((a) => `<li>${escapeHtml(a.name)}${a.student ? ` <em>(Crayons student${[a.grade, a.room].filter(Boolean).map((x) => `, ${escapeHtml(x as string)}`).join("")}, free)</em>` : ""}</li>`).join("");
   const html = `
   <div style="font-family:Nunito,Arial,sans-serif;max-width:560px;margin:0 auto;background:#fff7e8;border-radius:16px;overflow:hidden;color:#1d1a16">
     <div style="background:#0b3324;padding:24px;text-align:center">

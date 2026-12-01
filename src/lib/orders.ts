@@ -2,8 +2,7 @@ import type Stripe from "stripe";
 import { getStripe } from "./stripe";
 import { getEvent, type SchoolEvent } from "@/config/events";
 
-export type Attendee = { name: string; student: boolean };
-
+export type Attendee = { name: string; student: boolean; grade?: string; room?: string };
 export type Order = {
   /** Checkout Session id, doubles as the ticket id */
   id: string;
@@ -29,7 +28,11 @@ export type Order = {
 const CHUNK = 450; // Stripe metadata values max 500 chars
 
 export function encodeAttendees(attendees: Attendee[]): Record<string, string> {
-  const compact = attendees.map((a) => [a.name.trim().slice(0, 80), a.student ? 1 : 0]);
+  const compact = attendees.map((a) =>
+    a.student
+      ? [a.name.trim().slice(0, 80), 1, (a.grade ?? "").slice(0, 20), (a.room ?? "").slice(0, 40)]
+      : [a.name.trim().slice(0, 80), 0],
+  );
   const json = JSON.stringify(compact);
   const out: Record<string, string> = {};
   let i = 0;
@@ -46,8 +49,8 @@ export function decodeAttendees(meta: Record<string, string> | null | undefined)
   let json = "";
   for (let i = 0; i < n; i++) json += meta[`att_${i}`] ?? "";
   try {
-    const arr = JSON.parse(json) as [string, number][];
-    return arr.map(([name, s]) => ({ name, student: s === 1 }));
+    const arr = JSON.parse(json) as [string, number, string?, string?][];
+    return arr.map(([name, s, grade, room]) => ({ name, student: s === 1, grade: grade || undefined, room: room || undefined }));
   } catch {
     return [];
   }

@@ -63,7 +63,7 @@ export async function buildApplePass(order: Order, ticketUrl: string): Promise<B
     { key: "party", label: "PARTY", value: `${order.attendees.length}` },
   );
   pass.backFields.push(
-    { key: "attendees", label: "Attendees", value: order.attendees.map((a) => `${a.name}${a.student ? " (student)" : ""}`).join("\n") },
+    { key: "attendees", label: "Attendees", value: order.attendees.map((a) => `${a.name}${a.student ? ` (student${[a.grade, a.room].filter(Boolean).map((x) => `, ${x}`).join("")})` : ""}`).join("\n") },
     { key: "summary", label: "Tickets", value: `${guests} guest${guests === 1 ? "" : "s"} · ${students} Crayons student${students === 1 ? "" : "s"} (free)` },
     { key: "venue", label: "Venue", value: `${ev.venue}\n${ev.venueAddress}` },
     { key: "note", label: "Arrival", value: ev.arrivalNote },
