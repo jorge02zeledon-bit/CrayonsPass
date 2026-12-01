@@ -4,6 +4,8 @@ import Snowfall from "@/components/Snowfall";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/config/site";
+import { getLocale } from "@/i18n/server";
+import { LocaleProvider } from "@/i18n/client";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -26,9 +28,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
   return (
-    <html lang="en">
+    <html lang={locale}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -39,12 +42,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="antialiased">
-        <Snowfall />
-        <div className="relative z-10 flex min-h-dvh flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+        <LocaleProvider locale={locale}>
+          <Snowfall />
+          <div className="relative z-10 flex min-h-dvh flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </LocaleProvider>
       </body>
     </html>
   );

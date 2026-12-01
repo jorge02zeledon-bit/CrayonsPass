@@ -3,11 +3,13 @@ import { getStripe, stripeConfigured } from "@/lib/stripe";
 import { encodeAttendees, type Attendee } from "@/lib/orders";
 import { getEvent } from "@/config/events";
 import { site } from "@/config/site";
+import { dictionaries, isLocale, fmt, type Locale } from "@/i18n/dictionaries";
 
 export const runtime = "nodejs";
 
 type Body = {
   eventSlug: string;
+  locale?: string;
   purchaserName: string;
   email: string;
   phone: string;
@@ -29,6 +31,9 @@ export async function POST(req: Request) {
 
   const event = getEvent(clean(body.eventSlug, 60));
   if (!event) return NextResponse.json({ error: "Unknown event." }, { status: 400 });
+  const locale: Locale = isLocale(body.locale) ? body.locale : "en";
+  const t = dictionaries[locale].tickets;
+  const evName = locale === "es" && event.es?.shortName ? event.es.shortName : event.shortName;
 
   const purchaserName = clean(body.purchaserName, 80);
   const email = clean(body.email, 120).toLowerCase();
@@ -46,23 +51,18 @@ export async function POST(req: Request) {
         .slice(0, 30)
     : [];
 
-  if (!purchaserName) return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
-  if (!phone) return NextResponse.json({ error: "Please enter a phone number." }, { status: 400 });
-  if (attendees.length === 0) return NextResponse.json({ error: "Please add at least one attendee." }, { status: 400 });
+  if (!purchaserName) return NextResponse.json({ error: t.errName }, { status: 400 });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: t.errEmail }, { status: 400 });
+  if (!phone) return NextResponse.json({ error: t.errPhone }, { status: 400 });
+  if (attendees.length === 0) return NextResponse.json({ error: t.errNoAttendee }, { status: 400 });
   const missingGrade = attendees.find((a) => a.student && !a.grade);
-  if (missingGrade) return NextResponse.json({ error: `Please choose a grade for ${missingGrade.name}.` }, { status: 400 });
+  if (missingGrade) return NextResponse.json({ error: fmt(t.errGrade, { name: missingGrade.name }) }, { status: 400 });
 
   const paidCount = attendees.filter((a) => !a.student).length;
-  if (paidCount === 0) {
-    return NextResponse.json(
-      { error: "Every order needs at least one paying guest (parent, family member or friend). Students are added free alongside their guests." },
-      { status: 400 },
-    );
-  }
+  if (paidCount === 0) return NextResponse.json({ error: t.errNoGuest }, { status: 400 });
 
   if (!stripeConfigured()) {
-    return NextResponse.json({ error: "Ticket sales are not open yet. Please check back soon." }, { status: 503 });
+    return NextResponse.json({ error: locale === "es" ? "La venta de boletos aún no está abierta. Vuelve pronto." : "Ticket sales are not open yet. Please check back soon." }, { status: 503 });
   }
 
   const metadata: Record<string, string> = {
@@ -71,6 +71,7 @@ export async function POST(req: Request) {
     email,
     phone,
     notes,
+    locale,
     paid_count: String(paidCount),
     ...encodeAttendees(attendees),
   };
@@ -90,6 +91,7 @@ export async function POST(req: Request) {
       integration_identifier: "hosted_web_0002",
       origin_context: "web",
       mode: "payment",
+      locale,
       customer_email: email,
       line_items: [
         {
@@ -98,8 +100,10 @@ export async function POST(req: Request) {
             currency: event.currency,
             unit_amount: event.priceCents,
             product_data: {
-              name: "Guest Ticket",
-              description: `${event.name} · ${event.dateLabel} at ${event.timeLabel}`,
+              name: locale === "es" ? "Boleto de invitado" : "Guest Ticket",
+              description: locale === "es"
+                ? `${event.es?.name ?? event.name} · ${event.es?.dateLabel ?? event.dateLabel}, ${event.timeLabel}`
+                : `${event.name} · ${event.dateLabel} at ${event.timeLabel}`,
             },
           },
         },
@@ -113,13 +117,17 @@ export async function POST(req: Request) {
       success_url: `${origin}/t/{CHECKOUT_SESSION_ID}?welcome=1`,
       cancel_url: `${origin}/tickets/${event.slug}?canceled=1`,
       custom_text: {
-        submit: { message: `${paidCount} guest ticket${paidCount === 1 ? "" : "s"} for ${event.shortName}.` },
+        submit: {
+          message: locale === "es"
+            ? `${paidCount} boleto${paidCount === 1 ? "" : "s"} de invitado para ${evName}.`
+            : `${paidCount} guest ticket${paidCount === 1 ? "" : "s"} for ${evName}.`,
+        },
       },
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
     });
     return NextResponse.json({ url: session.url });
   } catch (e) {
     console.error("checkout error", e);
-    return NextResponse.json({ error: "We couldn't start checkout. Please try again in a moment." }, { status: 502 });
+    return NextResponse.json({ error: locale === "es" ? "No pudimos iniciar el pago. Intenta de nuevo en un momento." : "We couldn't start checkout. Please try again in a moment." }, { status: 502 });
   }
 }

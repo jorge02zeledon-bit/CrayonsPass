@@ -22,6 +22,8 @@ export type SchoolEvent = {
   /** Stripe statement descriptor suffix, max 22 chars */
   statementDescriptor: string;
   highlights: { icon: string; title: string; text: string }[];
+  /** Spanish copy. Fields left out fall back to English. */
+  es?: Partial<Pick<SchoolEvent, "name" | "shortName" | "tagline" | "description" | "dateLabel" | "arrivalNote" | "studentExemption" | "highlights" | "venue">>;
 };
 
 export const events: SchoolEvent[] = [
@@ -56,8 +58,32 @@ export const events: SchoolEvent[] = [
       { icon: "🎟️", title: "$10 per guest", text: "Crayons students are free. Guests pay $10 each." },
       { icon: "📱", title: "Digital tickets", text: "Your QR ticket works on your phone and in Apple Wallet." },
     ],
+    es: {
+      name: "La Obra de Navidad 2026",
+      shortName: "Obra de Navidad",
+      tagline: "Una noche de villancicos, disfraces y alegría navideña",
+      description: [
+        "Acompáñanos a la Obra de Navidad de Crayons Christian School, donde nuestros estudiantes suben al escenario para compartir la maravilla de la historia de la Navidad con canciones, escrituras y algunas sorpresas.",
+        "Cada clase ha ensayado durante semanas. Llega temprano, toma asiento y disfruta de una noche que celebra a nuestros niños y el verdadero significado de la temporada.",
+      ],
+      dateLabel: "Viernes, 4 de diciembre de 2026",
+      arrivalNote: "Todos los estudiantes que actúan deben llegar a las 6:00 PM para ponerse su vestuario y formarse con su clase.",
+      studentExemption: "Los estudiantes de Crayons Christian School entran gratis. Solo los padres, familiares y otros invitados pagan la cuota de $10 por boleto.",
+      highlights: [
+        { icon: "🎄", title: "Función a las 7:00 PM", text: "Las puertas abren a las 6:00 PM. Favor de estar sentados a las 6:50 PM." },
+        { icon: "⭐", title: "Estudiantes llegan a las 6:00 PM", text: "Los artistas se registran con sus maestras antes de la función." },
+        { icon: "🎟️", title: "$10 por invitado", text: "Los estudiantes de Crayons entran gratis. Los invitados pagan $10 cada uno." },
+        { icon: "📱", title: "Boletos digitales", text: "Tu boleto QR funciona en tu teléfono y en Apple Wallet." },
+      ],
+    },
   },
 ];
+
+/** Returns the event with Spanish copy applied when locale is "es". */
+export function localizeEvent(event: SchoolEvent, locale: string): SchoolEvent {
+  if (locale !== "es" || !event.es) return event;
+  return { ...event, ...event.es };
+}
 
 export function getEvent(slug: string): SchoolEvent | undefined {
   return events.find((e) => e.slug === slug);

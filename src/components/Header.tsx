@@ -2,17 +2,20 @@ import Link from "next/link";
 import Lights from "./Lights";
 import { Star } from "./Ornaments";
 import { getFeaturedEvent } from "@/config/events";
+import { getDict } from "@/i18n/server";
+import { LanguageToggle } from "@/i18n/client";
 
-const nav = [
-  { href: "/", label: "Home" },
-  { href: "/events", label: "Events" },
-  { href: "/about", label: "About" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Contact" },
-];
-
-export default function Header() {
+export default async function Header() {
   const featured = getFeaturedEvent();
+  const { t } = await getDict();
+  const nav = [
+    { href: "/", label: t.nav.home },
+    { href: "/events", label: t.nav.events },
+    { href: "/about", label: t.nav.about },
+    { href: "/faq", label: t.nav.faq },
+    { href: "/contact", label: t.nav.contact },
+  ];
+  const toggleClass = "whitespace-nowrap rounded-full border border-gold-300/40 px-3 py-1.5 text-sm font-semibold text-gold-300 transition hover:bg-gold-300/10";
   return (
     <header className="relative z-20 no-print">
       <Lights />
@@ -35,23 +38,25 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/find" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-cream/80 hover:text-cream sm:inline-block">
-            Find my ticket
+          <Link href="/find" className="hidden whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-cream/80 hover:text-cream lg:inline-block">
+            {t.nav.find}
           </Link>
+          <LanguageToggle className={`hidden sm:inline-flex ${toggleClass}`} />
           <Link href={`/tickets/${featured.slug}`} className="btn btn-gold whitespace-nowrap !px-4 !py-2.5 !text-sm">
-            🎟️ Get tickets
+            🎟️ {t.nav.getTickets}
           </Link>
         </div>
       </div>
-      <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 pb-2 md:hidden" aria-label="Main mobile">
+      <nav className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-3 pb-2 md:hidden" aria-label="Main mobile">
         {nav.map((n) => (
           <Link key={n.href} href={n.href} className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold text-cream/85 hover:bg-white/10">
             {n.label}
           </Link>
         ))}
         <Link href="/find" className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold text-cream/85 hover:bg-white/10">
-          Find my ticket
+          {t.nav.find}
         </Link>
+        <LanguageToggle className={`sm:hidden ${toggleClass}`} />
       </nav>
     </header>
   );
