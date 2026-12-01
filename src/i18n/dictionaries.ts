@@ -203,6 +203,7 @@ const en = {
     officeText: "Ask at the front office during school hours.",
     venue: "Venue",
   },
+  music: { play: "Play carols", pause: "Pause carols", nowPlaying: "Now playing" },
   notFound: {
     title: "We couldn't find that page",
     text: "The link may be wrong or the ticket may not exist. Try finding your ticket with your email.",
@@ -412,6 +413,7 @@ const es: Dict = {
     officeText: "Pregunta en la oficina durante el horario escolar.",
     venue: "Lugar",
   },
+  music: { play: "Escuchar villancicos", pause: "Pausar villancicos", nowPlaying: "Sonando" },
   notFound: {
     title: "No encontramos esa página",
     text: "El enlace puede estar mal o el boleto puede no existir. Intenta buscar tu boleto con tu correo.",

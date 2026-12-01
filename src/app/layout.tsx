@@ -3,6 +3,7 @@ import "./globals.css";
 import Snowfall from "@/components/Snowfall";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MusicPlayer from "@/components/MusicPlayer";
 import { site } from "@/config/site";
 import { getLocale } from "@/i18n/server";
 import { LocaleProvider } from "@/i18n/client";
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
+          <MusicPlayer />
         </LocaleProvider>
       </body>
     </html>
