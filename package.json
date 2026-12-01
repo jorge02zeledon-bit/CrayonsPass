@@ -1,5 +1,5 @@
 {
-  "name": "cp-scaffold",
+  "name": "crayonspass",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,13 +9,19 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "jose": "^6.2.19",
+    "jsqr": "^1.4.0",
     "next": "16.4.6",
+    "passkit-generator": "^3.7.0",
+    "qrcode": "^1.5.4",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "stripe": "^23.2.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
