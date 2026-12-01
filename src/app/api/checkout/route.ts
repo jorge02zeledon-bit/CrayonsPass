@@ -73,6 +73,15 @@ export async function POST(req: Request) {
 
   try {
     const session = await stripe.checkout.sessions.create({
+      // Checkout Studio configuration (hosted Checkout)
+      ui_mode: "hosted_page",
+      billing_address_collection: "auto",
+      phone_number_collection: { enabled: false },
+      automatic_tax: { enabled: false },
+      allow_promotion_codes: false,
+      submit_type: "auto",
+      integration_identifier: "hosted_web_0002",
+      origin_context: "web",
       mode: "payment",
       customer_email: email,
       line_items: [
@@ -96,9 +105,6 @@ export async function POST(req: Request) {
       },
       success_url: `${origin}/t/{CHECKOUT_SESSION_ID}?welcome=1`,
       cancel_url: `${origin}/tickets/${event.slug}?canceled=1`,
-      phone_number_collection: { enabled: false },
-      billing_address_collection: "auto",
-      allow_promotion_codes: false,
       custom_text: {
         submit: { message: `You are paying for ${paidCount} guest ticket${paidCount === 1 ? "" : "s"}. Crayons students on your order attend free.` },
       },
