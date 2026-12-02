@@ -22,7 +22,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const { locale, t } = await getDict();
   const ev = localizeEvent(base, locale);
 
-  const times = [ev.performersLabel, "6:00 PM", ev.arrivalLabel, ev.timeLabel];
+  const times = [ev.performersLabel, ev.arrivalLabel, ev.timeLabel];
   const schedule = t.events.schedule.map((s, i) => ({ ...s, time: times[i] }));
 
   return (
@@ -65,7 +65,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
               <div className="flex justify-between"><dt>{t.common.showtime}</dt><dd className="font-bold">{ev.timeLabel}</dd></div>
               <div className="flex justify-between"><dt>{t.common.studentsArrive}</dt><dd className="font-bold">{ev.arrivalLabel}</dd></div>
               <div className="flex justify-between"><dt>{t.common.performersArrive}</dt><dd className="font-bold">{ev.performersLabel}</dd></div>
-              <div className="flex justify-between"><dt>{t.events.where}</dt><dd className="text-right font-bold">{ev.venue}</dd></div>
+              <div className="flex justify-between gap-3"><dt>{t.events.where}</dt><dd className="text-right font-bold">{ev.venue}<span className="block text-xs font-normal text-ink-soft">{ev.venueAddress}</span></dd></div>
             </dl>
             <Link href={`/tickets/${ev.slug}`} className="btn btn-primary mt-6 w-full !py-4 !text-lg">🎟️ {t.nav.getTickets}</Link>
             <p className="mt-3 text-center text-xs text-ink-soft">{ev.studentExemption}</p>

@@ -11,7 +11,7 @@ export default async function FaqPage() {
   const ev = getFeaturedEvent();
   const { t: dict } = await getDict();
   const t = dict.faq;
-  const v = { school: site.school, price: formatPrice(ev.priceCents), arrival: ev.arrivalLabel, performers: ev.performersLabel, time: ev.timeLabel, email: site.contactEmail };
+  const v = { school: site.school, price: formatPrice(ev.priceCents), arrival: ev.arrivalLabel, performers: ev.performersLabel, time: ev.timeLabel, email: site.contactEmail, venue: ev.venue, address: ev.venueAddress };
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <h1 className="font-display text-4xl text-cream sm:text-5xl">{t.title}</h1>

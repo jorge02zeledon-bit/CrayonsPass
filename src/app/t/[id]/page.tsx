@@ -117,7 +117,7 @@ export default async function TicketPage({ params, searchParams }: { params: Pro
             <div className="flex items-center gap-2"><Holly className="h-7 w-11" /><h2 className="font-display text-xl text-gold-300">{t.nightTitle}</h2></div>
             <ul className="mt-3 space-y-2 text-sm text-cream/85">
               <li>⭐ <strong>{t.nightStudents}</strong> {ev.arrivalNote}</li>
-              <li>🚪 <strong>{t.nightGuests}</strong> {fmt(t.nightGuestsText, { time: ev.timeLabel })}</li>
+              <li>🚪 <strong>{t.nightGuests}</strong> {fmt(t.nightGuestsText, { time: ev.timeLabel, arrival: ev.arrivalLabel, performers: ev.performersLabel })}</li>
               <li>📍 <strong>{t.nightWhere}</strong> {ev.venue}, {ev.venueAddress}</li>
               <li>📱 <strong>{t.nightDoor}</strong> {t.nightDoorText}</li>
             </ul>

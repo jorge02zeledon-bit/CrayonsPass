@@ -18,7 +18,8 @@ export async function sendTicketEmail(order: Order, ticketUrl: string): Promise<
     </div>
     <div style="padding:24px">
       <p>Hi ${escapeHtml(order.purchaserName)},</p>
-      <p>Thank you! Here is your QR ticket for <strong>${escapeHtml(ev.dateLabel)}</strong> at <strong>${escapeHtml(ev.timeLabel)}</strong>. Please arrive by <strong>${escapeHtml(ev.arrivalLabel)}</strong>. Actors and performers must arrive by <strong>${escapeHtml(ev.performersLabel)}</strong> to get into costume.</p>
+      <p>Thank you! Here is your QR ticket for <strong>${escapeHtml(ev.dateLabel)}</strong> at <strong>${escapeHtml(ev.timeLabel)}</strong>. Please arrive by <strong>${escapeHtml(ev.arrivalLabel)}</strong>. Doors open for actors and performers at <strong>${escapeHtml(ev.performersLabel)}</strong> so they can get into costume.</p>
+      <p><strong>Where:</strong> ${escapeHtml(ev.venue)}, ${escapeHtml(ev.venueAddress)}</p>
       <p style="text-align:center;margin:28px 0">
         <a href="${ticketUrl}" style="background:#d12a37;color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;display:inline-block">Open my ticket</a>
       </p>

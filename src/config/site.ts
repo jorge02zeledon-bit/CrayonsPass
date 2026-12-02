@@ -5,5 +5,5 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://crayonspass.com",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@crayonspass.com",
   contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
-  address: process.env.NEXT_PUBLIC_SCHOOL_ADDRESS || "Crayons Christian School",
+  address: process.env.NEXT_PUBLIC_SCHOOL_ADDRESS || "9191 Stirling Road, Cooper City, FL 33328",
 };

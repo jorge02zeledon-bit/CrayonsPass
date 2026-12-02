@@ -9,7 +9,7 @@ function esc(s: string): string {
 }
 
 export function buildIcs(ev: SchoolEvent, ticketUrl: string, uid: string): string {
-  const desc = `${ev.tagline}. Arrive by ${ev.arrivalLabel}; actors and performers by ${ev.performersLabel}. Your ticket: ${ticketUrl}`;
+  const desc = `${ev.tagline}. ${ev.venue}, ${ev.venueAddress}. Doors open for actors and performers at ${ev.performersLabel}; families arrive by ${ev.arrivalLabel}. Your ticket: ${ticketUrl}`;
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",

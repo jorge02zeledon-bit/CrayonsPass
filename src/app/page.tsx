@@ -63,8 +63,9 @@ export default async function HomePage() {
                 <Gift className="h-9 w-9" color="#e8b84a" />
               </div>
               <p className="mt-4 font-display text-2xl text-pine-900">{ev.dateLabel}</p>
-              <p className="text-ink-soft">{t.common.doors} 6:00 PM · {t.common.show} {ev.timeLabel}</p>
-              <p className="mt-2 text-sm text-ink-soft">{ev.venue}</p>
+              <p className="text-ink-soft">{t.common.studentsArrive} {ev.arrivalLabel} · {t.common.show} {ev.timeLabel}</p>
+              <p className="mt-2 font-semibold text-pine-900">📍 {ev.venue}</p>
+              <p className="text-sm text-ink-soft">{ev.venueAddress}</p>
             </div>
           </div>
         </div>

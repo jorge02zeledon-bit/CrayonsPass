@@ -18,7 +18,7 @@ Copy `.env.example` and fill in the values in Vercel (Project → Settings → E
 | `STRIPE_ACCOUNT_ID` | if using an Organization key | The `acct_…` to act on (sent as `Stripe-Context`). |
 | `ADMIN_PASSCODE` | yes | Passcode staff enter at `/admin`. |
 | `NEXT_PUBLIC_SITE_URL` | yes | Public URL, e.g. `https://crayonspass.com`. Used in QR codes and Stripe redirects. |
-| `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_SCHOOL_ADDRESS` | no | Shown on the site. |
+| `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_SCHOOL_ADDRESS`, `NEXT_PUBLIC_VENUE_ADDRESS` | no | Shown on the site and tickets. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | no | Email the ticket link after purchase. Stripe receipts can be enabled separately in the Stripe dashboard. |
 | `APPLE_PASS_TYPE_ID`, `APPLE_TEAM_ID`, `APPLE_PASS_CERT_PEM`, `APPLE_PASS_KEY_PEM`, `APPLE_PASS_KEY_PASSPHRASE`, `APPLE_WWDR_PEM` | no | Enables "Add to Apple Wallet". Needs an Apple Developer Program account and a Pass Type ID certificate. |
 | `GOOGLE_WALLET_ISSUER_ID`, `GOOGLE_WALLET_SERVICE_ACCOUNT_JSON` | no | Enables "Add to Google Wallet". |
